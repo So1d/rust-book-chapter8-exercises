@@ -1,41 +1,49 @@
-use cap_8::basic_cli;
-use cap_8::basic_cli::database;
-use std::collections::HashMap;
+use cap_8::basic_cli::{self, DB, People};
 
 fn main() {
     exercise_3();
 }
 
 fn exercise_3() {
-    let mut banco_de_dados: HashMap<String, Vec<String>> = HashMap::new();
+    let mut database = DB::new();
 
     loop {
-        println!("O que você deseja fazer?");
-        let input = basic_cli::s_input();
-        let input: Vec<&str> = input.split_whitespace().collect();
-        let mut department = String::new();
-        let mut employee = String::new();
+        println!(
+            "What do you want to do?
+            Type \"help\" for a list of commands
+            "
+        );
 
-        if input[0].eq_ignore_ascii_case("sair") {
-            return;
-        } else if input[0].eq_ignore_ascii_case("Listar") {
-            database::list(&banco_de_dados);
-        } else if input[0].eq_ignore_ascii_case("adicionar") {
-            if input.len() < 4 {
-                println!("Comando incompleto. Use: adicionar <nome> para <departamento>");
-                continue;
+        let input = basic_cli::s_input();
+
+        let parts: Vec<&str> = input.trim().split_whitespace().collect();
+
+        match parts.as_slice() {
+            ["help", ..] => println!(
+                "
+                Available commands:
+                - add [employee] for [department] - Add an employee to a department
+                - remove [employee] from [department] - Remove an employee from a department
+                - remove department [department] - Remove an entire department
+                - list - List all departments and employees
+                - exit - Exit the program
+                - help - Show this help message
+                "
+            ),
+            ["add", name, _, department, ..] => database.add(People::from(department, name)),
+            ["remove", name, _, department, ..] => {
+                database.remove_employee(People::from(department, name))
             }
-            employee = input[1].to_string();
-            if input[2].eq_ignore_ascii_case("para") {
-                department = input[3].to_string();
-            } else {
-                println!("Argumento de manipulo de departamento invalido, tente novamente");
-                continue;
+            ["remove", "department", department, ..] => database.remove_department(department),
+            ["list", ..] => database.list(),
+            ["add", ..] => {
+                println!("Failed to recognize command, write 'add [employee] for [department]'")
             }
-        } else {
-            println!("Argumento de manipulação de úsuario invalido, tente novamente");
-            continue;
+            ["exit", ..] => {
+                println!("Exiting program...");
+                break;
+            }
+            _ => println!("Unknown command. Type 'help' for available commands."),
         }
-        database::add_to_db(employee, department, &mut banco_de_dados);
     }
 }
