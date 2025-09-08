@@ -1,44 +1,6 @@
-use cap_8::basic_cli::{DB, People};
-use cap_8::pig_latin;
-use cap_8::utils;
-use cap_8::vec_to_median;
-use std::collections::HashMap;
+use cap_8::basic_cli::{self, DB, People};
 
 fn main() {
-    exercise_1();
-}
-
-fn exercise_1() {
-    let int_vec = vec![1, 2, 232, 2, 453, 765, 4346, 6];
-    let mut count = HashMap::new();
-
-    for i in int_vec.clone() {
-        let cont = count.entry(i).or_insert(0);
-        *cont += 1;
-    }
-
-    let mut maxval = (0, 0);
-    for (k, v) in count {
-        if v > maxval.1 {
-            maxval = (k, v);
-        }
-    }
-
-    println!(
-        "A mediana é {}, A moda é {}",
-        vec_to_median::median(int_vec.clone()),
-        maxval.0
-    );
-}
-
-fn exercise_2() {
-    let mut palavra = utils::s_input();
-
-    pig_latin::piglatinize(&mut palavra);
-    println!("{}", palavra);
-}
-
-fn exercise_3() {
     let mut database = DB::new();
 
     loop {
@@ -48,7 +10,7 @@ fn exercise_3() {
             "
         );
 
-        let input = utils::s_input();
+        let input = basic_cli::s_input();
 
         let parts: Vec<&str> = input.trim().split_whitespace().collect();
 
