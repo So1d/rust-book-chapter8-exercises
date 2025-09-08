@@ -56,14 +56,28 @@ pub mod basic_cli {
         }
 
         pub fn remove_employee(&mut self, people: People) {
-            self.data
-                .entry(people.department.clone())
-                .and_modify(|v| v.retain(|string| *string != people.employee));
+            let mut removed = false;
 
-            println!(
-                "The employee {} is removed from {}",
-                people.employee, people.department
-            );
+            self.data.entry(people.department.clone()).and_modify(|v| {
+                let original_len = v.len();
+                v.retain(|string| *string != people.employee);
+
+                if v.len() < original_len {
+                    removed = true
+                };
+
+                if removed {
+                    println!(
+                        "The employee {} was removed from {}",
+                        people.employee, people.department
+                    );
+                } else {
+                    println!(
+                        "The employee {} not found in {}",
+                        people.employee, people.department
+                    );
+                }
+            });
         }
     }
 
