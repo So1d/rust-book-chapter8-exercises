@@ -1,5 +1,6 @@
 pub mod basic_cli;
 pub mod pig_latin;
+pub mod vec_to_median;
 pub mod utils {
     use std::io;
 

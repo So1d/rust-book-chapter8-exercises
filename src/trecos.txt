@@ -5,7 +5,7 @@ fn main() {
     let mut contador = HashMap::new();
 
     for i in int_vec.clone() {
-        let cont = contador.entry(i).or_insert(0); // HAHAAHAHAHAHAHAHAHAH CHUPA GPTECOKKKKKKKKKKKKKKKKKKKKKK
+        let cont = contador.entry(i).or_insert(0);
         *cont += 1;
     }
 
@@ -22,15 +22,7 @@ fn main() {
         valmax.0
     );
 }
-fn mediana(mut vec: Vec<u32>) -> u32 {
-    vec.sort();
-    if vec.len() % 2 == 0 {
-        let mid = vec.len() / 2;
-        (vec[mid] + vec[mid - 1]) / 2
-    } else {
-        vec[vec.len() / 2]
-    }
-}
+
 
 pig latin:
 
