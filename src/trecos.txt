@@ -108,47 +108,6 @@ fn mediana(mut vec: Vec<u32>) -> u32 {
     }
 }
 
-pig latin:
-
-use std::io;
-
-fn main() {
-    let mut palavra = String::new();
-
-    loop {
-        palavra.clear();
-        match io::stdin().read_line(&mut palavra) {
-            Ok(_) => break,
-            Err(_) => println!("Falha ao ler entrada, tente novamente"),
-        };
-    }
-
-    piglatinize(&mut palavra);
-    println!("{}", palavra);
-}
-fn piglatinize(palavra: &mut String) {
-    let mut store = String::new();
-    //    let string = String::new();
-
-    for i in palavra.clone().chars() {
-        if matches!(i.to_ascii_lowercase(), 'a' | 'e' | 'i' | 'o' | 'u') {
-            break;
-        } else {
-            store.push(i);
-            palavra.remove(0);
-        }
-    }
-
-    let piglatin = if store.is_empty() {
-        format!("{}-hay!", palavra)
-    } else {
-        format!("{}-{}ay", palavra, store)
-    };
-    palavra.clear();
-    palavra.push_str(&piglatin);
-}
-
-
 addfun:
 use std::{collections::HashMap, io};
 

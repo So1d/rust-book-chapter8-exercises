@@ -1,9 +1,17 @@
-use cap_8::basic_cli::{self, DB, People};
+use cap_8::basic_cli::{DB, People};
+use cap_8::pig_latin;
+use cap_8::utils;
 
 fn main() {
-    exercise_3();
+    exercise_2();
 }
+fn exercise_2() {
+    let mut palavra = utils::s_input();
 
+    pig_latin::piglatinize(&mut palavra);
+    println!("{}", palavra);
+}
+#[warn(dead_code)]
 fn exercise_3() {
     let mut database = DB::new();
 
@@ -14,7 +22,7 @@ fn exercise_3() {
             "
         );
 
-        let input = basic_cli::s_input();
+        let input = utils::s_input();
 
         let parts: Vec<&str> = input.trim().split_whitespace().collect();
 

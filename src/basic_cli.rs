@@ -1,4 +1,4 @@
-use std::{collections::HashMap, io};
+use std::collections::HashMap;
 
 pub struct DB {
     pub data: HashMap<String, Vec<String>>,
@@ -64,16 +64,4 @@ impl DB {
             people.employee, people.department
         );
     }
-}
-
-pub fn s_input() -> String {
-    let mut input = String::new();
-    loop {
-        input.clear();
-        match io::stdin().read_line(&mut input) {
-            Ok(_) => break,
-            Err(_) => println!("Failed to read input, please try again!"),
-        }
-    }
-    input
 }
